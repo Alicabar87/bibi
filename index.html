@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>CodePen HTML</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadece Senin İçin</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2c0000 0%, #000000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #start-button {
+            padding: 30px 60px;
+            font-size: 2em;
+            background-color: #b30000;
+            color: white;
+            border: 2px solid #ff0000;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+            z-index: 100;
+        }
+
+        #start-button:hover {
+            transform: scale(1.1);
+            background-color: #ff0000;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.9);
+        }
+
+        .main-container {
+            text-align: center;
+            padding: 50px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.3);
+            max-width: 650px;
+            width: 90%;
+            border: 1px solid #b30000;
+            position: relative;
+            opacity: 0;
+            display: none;
+            transition: opacity 1s ease-in-out;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            color: #ff0000;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .love-message {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-align: justify;
+        }
+
+        #hidden-message {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .action-button {
+            padding: 18px 35px;
+            font-size: 1.2em;
+            background-color: #b30000;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            border: 1px solid #ff0000;
+        }
+
+        .action-button:hover {
+            background-color: #ff0000;
+            transform: scale(1.05);
+        }
+
+        /* Uçuşan Nesneler */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 4s linear forwards;
+            z-index: 0;
+            font-size: 24px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="start-button" onclick="showFirstPart()">Kalbimi Aç ❤️</button>
+
+    <div class="main-container" id="content">
+        <h1>Sevgililer Günümüz Kutlu Olsun</h1>
+        
+        <p class="love-message" id="part1">
+            Arada kilometreler olsa da kalplerimiz bir atıyor Seninle geçen her an hayatımın en güzel hazinesi Gözlerine bakamasam da sesinle huzur buluyor o görüntülü konuşmalardaki gülüşünle tüm mesafeleri yok ediyorum Hayatımın en anlamlı detayı oldun ve kalbimin her atışında senin ismin yankılanıyor Mesafeler sadece rakamlardan ibaret ruhumuz bir olduktan sonra
+        </p>
+        
+        <div id="hidden-message">
+            <p class="love-message">
+                Bu sanal dünyanın ötesinde ruhlarımızın birbirine ne kadar bağlı olduğunu her geçen gün daha derinden hissediyorum Seninle geçen zaman sadece bir takvim yaprağı değil bir masalın içindeki büyülü sayfalar gibi Sabırsızlıkla yan yana olacağımız o güzel günleri hayal ediyorum O zaman elini tutacak ve hiç bırakmayacağım Seni sadece sevmiyor sana hayranlık duyuyorum ve hayatımın sonuna kadar seninle yürümek istiyorum
+            </p>
+        </div>
+
+        <button class="action-button" id="next-button" onclick="showSecondPart()">Devamını Gör ✨</button>
+    </div>
+
+    <script>
+        function showFirstPart() {
+            document.getElementById('start-button').style.display = 'none';
+            const content = document.getElementById('content');
+            content.style.display = 'block';
+            setTimeout(() => { content.style.opacity = '1'; }, 50);
+        }
+
+        function showSecondPart() {
+            const hiddenMsg = document.getElementById('hidden-message');
+            const nextBtn = document.getElementById('next-button');
+            
+            hiddenMsg.style.display = 'block';
+            setTimeout(() => { hiddenMsg.style.opacity = '1'; }, 50);
+            
+            nextBtn.style.display = 'none'; // Devam et butonunu gizle
+
+            // Gül yağmuru
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => createParticle('🌹'), i * 80);
+            }
+        }
+
+        function createParticle(symbol) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.innerHTML = symbol;
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
